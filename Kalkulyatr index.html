@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta http-equiv="X-UA-Compatible" content="ie=edge">
+  <title>Online calculator</title>
+  <style>
+    body { background: black; margin: 0; padding: 20px; font-family: sans-serif; }
+    #ekran { color: white; font-size: 70px; text-align: right; padding: 60px 10px 20px; min-height: 80px; word-break: break-all;}
+    .Knopkala { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px;}
+    button { aspect-ratio: 1; border-radius: 50%; border: none; background: #333; color: white; font-size: 32px;}
+    .kulirang { background: #666;}
+    .orange { background: #FF9500;}
+    button:active { opacity: 0.7;}
+  </style>
+</head>
+<body>
+  <div id = "ekran">0</div>
+  <div class = "Knopkala">
+    <button class = "kulirang" onclick = "tozala()">AC</button>
+    <button class = "kulirang" onclick = "bos('%')">%</button>
+    <button class = "kulirang" onclick = "ochir()">⌫</button>
+    <button class = "kulirang" onclick = "bos('/')">÷</button>
+    <button onclick = "bos('7')">7</button>
+    <button onclick = "bos('8')">8</button>
+    <button onclick = "bos('9')">9</button>
+    <button class = "kulirang" onclick = "bos('*')">×</button>
+    <button onclick = "bos('4')">4</button>
+    <button onclick = "bos('5')">5</button>
+    <button onclick = "bos('6')">6</button>
+    <button class = "kulirang" onclick = "bos('-')">-</button>
+    <button onclick = "bos('1')">1</button>
+    <button onclick = "bos('2')">2</button>
+    <button onclick = "bos('3')">3</button>
+    <button class = "kulirang" onclick = "bos('+')">+</button>
+    <button onclick = "ishora()">+/</button>
+    <button onclick = "bos('0')">0</button>
+    <button onclick = "bos('.')">,</button>
+    <button class = "orange" onclick = "hisobla()">=</button>
+    
+  </div>
+  <script>
+    let ifoda = "";
+    function bos(belgi) {
+      ifoda = ifoda + belgi;
+      document.getElementById("ekran").innerText = ifoda;
+    }
+    function tozala() {
+      ifoda = "";
+      document.getElementById("ekran").innerText = 0;
+    }
+    function hisobla() {
+      ifoda = String(eval(ifoda));
+      document.getElementById("ekran").innerText = ifoda;
+    }
+    function ochir() {
+      ifoda = ifoda.slice(0, -1);
+      document.getElementById("ekran").innerText = ifoda || "0";
+    }
+    function ishora() {
+      ifoda = String(eval(ifoda) *-1);
+      document.getElementById("ekran").innerText = ifoda;
+    }
+  </script>
+</body>
+</html>
